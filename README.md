@@ -161,7 +161,7 @@ A lógica é uma máquina de estados (`enum GState` + `switch` em `game.c`). A c
   <img src="Docs/estados.png" width="550px"/>
   <figcaption>
     <p align="center">
-     <b>Figura 5</b> - Diagrama de estados do jogo
+     <b>Figura 4</b> - Diagrama de estados do jogo
     </p>
   </figcaption>
  </figure>
@@ -177,6 +177,17 @@ Perder uma vida não muda o estado: a função `new_round()` começa uma nova ro
 
 ### Mecânica da partida
 
+<div align="center">
+ <figure>
+  <img src="Docs/parede.gif" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 5</b> - Tempo do jogo acaba e a última parede fecha 
+    </p>
+  </figcaption>
+ </figure>
+</div>
+
 - **Arena:** grade lógica de 20 × 15 células de 16 × 16 px (no hardware, 40 × 30 tiles de 8 × 8), com o HUD nas linhas de cima (vidas, relógio e placar);
 - **Jogadores:** 3 vidas, hitbox de 12 × 12 dentro do sprite de 16 × 16, passo de 4 px e "ajuda de quina" de 6 px para entrar nos corredores;
 - **Bombas:** 1 por jogador, pavio de 90 quadros (~3 s), explosão em cruz com alcance 1 (alcance 2 com o item de fogo) e **reação em cadeia** ao atingir outra bomba;
@@ -184,6 +195,18 @@ Perder uma vida não muda o estado: a função `new_round()` começa uma nova ro
 - **Chute:** com o item, a bomba voa em arco por 12 quadros na direção do adversário;
 - **Dificuldade:** a rodada dura 03:00 e, a cada 30 s, o mapa **encolhe um anel** de paredes (até 5). Quem estiver no anel perde uma vida. O HUD pisca 3 s antes de cada encolhimento e nos últimos 10 s;
 - **Fim:** quando um jogador chega a 0 vidas ou o tempo zera. Vence quem tiver mais vidas; o placar BA × VI é mantido entre as partidas.
+
+<div align="center">
+ <figure>
+  <img src="Docs/cura.gif" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 6</b> - Jogador pegando item de cura para recuperar a vida
+    </p>
+  </figcaption>
+ </figure>
+</div>
+
 
 ### Mapa e desenho "dirty"
 
@@ -211,7 +234,7 @@ O controle aciona as **mesmas ações** do teclado. Por isso os menus funcionam 
   <img src="Docs/controle_ds4.png" width="550px"/>
   <figcaption>
     <p align="center">
-     <b>Figura 5</b> - Mapeamento do controle
+     <b>Figura 7</b> - Mapeamento do controle
     </p>
   </figcaption>
  </figure>
@@ -234,6 +257,17 @@ A tradução acontece em duas etapas, dentro de `input_usb.c`:
 2. **Ação do controle → ação do jogo:** `pad_set()` traduz a ação para o jogador dono do controle (`K_P2_BOMB` para o VI, `K_P1_BOMB` para o BA) e registra, como no teclado.
 
 A cada quadro, `input_usb_apply()` junta teclado e controles na struct `Input`. Com isso, o controle segue as mesmas regras do teclado (passo a cada 2 quadros quando segurado, bomba/chute/pausa só no instante do aperto) e mede a latência pelo mesmo caminho do `perf.c`. Trocar um controle de jogador não exige mudar nenhum mapeamento: só a etapa 2 muda.
+
+<div align="center">
+ <figure>
+  <img src="Docs/controles.gif" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 8</b> - Jogo com dois controles como entradas
+    </p>
+  </figcaption>
+ </figure>
+</div>
 
 #### Detecção e perfis de botões
 
@@ -272,26 +306,14 @@ O módulo `perf.c` mede o desempenho durante toda a execução e imprime um resu
 - **Latência entrada → lógica** e **entrada → tela:** do carimbo de tempo do kernel na tecla ou no botão até o quadro de lógica que a processou e até o `SWAP_FB` que a mostrou;
 - **CPU:** uso total do sistema, lido de `/proc/stat` em janelas de 1 s.
 
-Exemplo do resumo impresso ao sair:
-
-```
-================ DESEMPENHO (execucao inteira) ================
- Logica : pior janela de 1 s = 30.0 Hz | intervalo med 33.31 ms, max 33.76 ms
- CPU    : med 1.0%  min 0.0%  max 1.9% (janelas de 1 s)
- Teclas : 16 medidas
-   entrada -> logica : min 2.8  med 18.6  max 32.5 ms
-   entrada -> tela   : min 4.8  med 23.0  max 44.0 ms  (0 acima de 100 ms)
- Requisito >= 30 atualizacoes/s : OK
- Requisito resposta <= 100 ms    : OK
-===============================================================
-```
+Resumo impresso ao sair:
 
 <div align="center">
  <figure>
   <img src="Docs/terminal_desempenho.jpeg" width="550px"/>
   <figcaption>
     <p align="center">
-     <b>Figura 6</b> - Desempenho no terminal
+     <b>Figura 9</b> - Desempenho no terminal
     </p>
   </figcaption>
  </figure>
@@ -401,10 +423,10 @@ Pausa | P | P | Triângulo (Y na GameSir/Xbox)
 
 <div align="center">
  <figure>
-  <img src="Docs/controles.gif" width="550px"/>
+  <img src="Docs/chute.gif" width="550px"/>
   <figcaption>
     <p align="center">
-     <b>Figura 7</b> - Jogo com dois controles como entradas
+     <b>Figura 10</b> - Jogador chutando a bomba
     </p>
   </figcaption>
  </figure>
@@ -599,7 +621,7 @@ Comando | Arquivo | O que cobre | Verificações
   <img src="Docs/tela_menu_inicial.gif" width="550px"/>
   <figcaption>
     <p align="center">
-     <b>Figura 6</b> - Tela inicial e menu
+     <b>Figura 11</b> - Tela inicial e menu
     </p>
   </figcaption>
  </figure>
@@ -628,7 +650,7 @@ Comando | Arquivo | O que cobre | Verificações
   <img src="Docs/inicio_partida.gif" width="550px"/>
   <figcaption>
     <p align="center">
-     <b>Figura 6</b> - Inicio da partido do jogo
+     <b>Figura 12</b> - Inicio da partido do jogo
     </p>
   </figcaption>
  </figure>
@@ -646,6 +668,17 @@ Comando | Arquivo | O que cobre | Verificações
 3. Pausar outra vez e escolher SAIR: volta ao menu com o placar zerado;
 4. JOGAR de novo (reinício) e terminar a partida por tempo esgotado e por empate.
 
+<div align="center">
+ <figure>
+  <img src="Docs/pausa_partida.gif" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 13</b> - Partida pausada
+    </p>
+  </figcaption>
+ </figure>
+</div>
+
 **Saída esperada:**
 - o tempo e os jogadores ficam parados durante a pausa;
 - cada fim (BA, VI ou empate) mostra a tela correta, e a confirmação volta ao menu.
@@ -655,7 +688,7 @@ Comando | Arquivo | O que cobre | Verificações
   <img src="Docs/fim_ba.gif" width="550px"/>
   <figcaption>
     <p align="center">
-     <b>Figura 6</b> - Fim com Bahia vencendo
+     <b>Figura 14</b> - Fim com Bahia vencendo
     </p>
   </figcaption>
  </figure>
@@ -666,7 +699,7 @@ Comando | Arquivo | O que cobre | Verificações
   <img src="Docs/fim_vi.gif" width="550px"/>
   <figcaption>
     <p align="center">
-     <b>Figura 6</b> - Fim com Vitória vencendo
+     <b>Figura 15</b> - Fim com Vitória vencendo
     </p>
   </figcaption>
  </figure>
@@ -677,7 +710,7 @@ Comando | Arquivo | O que cobre | Verificações
   <img src="Docs/fim_empate.gif" width="550px"/>
   <figcaption>
     <p align="center">
-     <b>Figura 6</b> - Fim com empate
+     <b>Figura 16</b> - Fim com empate
     </p>
   </figcaption>
  </figure>
@@ -725,7 +758,7 @@ Comando | Arquivo | O que cobre | Verificações
   <img src="Docs/medidor.gif" width="550px"/>
   <figcaption>
     <p align="center">
-     <b>Figura 6</b> - Medição em tempo real
+     <b>Figura 17</b> - Medição em tempo real
     </p>
   </figcaption>
  </figure>
@@ -761,5 +794,16 @@ O projeto desenvolveu um jogo completo em C usa um driver em Assembly ARM, que c
 A lógica foi modelada como máquina de estados (abertura, menu, partida, pausa e fim) e roda em três threads sincronizadas. O relógio absoluto, a espera da VSYNC fora do mutex e o envio apenas do que mudou mantêm a lógica em 30 Hz estáveis e a resposta às entradas bem abaixo dos 100 ms exigidos. A entrada foi além do teclado: até dois controles USB podem ser usados, com mapeamento genérico por posição dos botões. Não foi necessário implementar o mouse USB.
 
 </details>
+
+<div align="center">
+ <figure>
+  <img src="Docs/morte_em_conjunto.gif" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 18</b> - Ambos os jogadores morrem ao mesmo tempo para a bomba
+    </p>
+  </figcaption>
+ </figure>
+</div>
 
 </div>
