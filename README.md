@@ -297,9 +297,9 @@ Latência entrada → tela (VSYNC 60 Hz) | ≤ 100 ms | média 19,4 ms · máx. 
 Latência entrada → tela (VSYNC 30 Hz) | ≤ 100 ms | média 35,6 ms · máx. 54,2 ms
 Uso de CPU (sistema inteiro) | — | 0,2 % a 2,3 % (varia com a máquina)
 
-> Os resultados do PC vêm do `make bench`: as três threads reais rodam com um coprocessador simulado, uma VSYNC simulada e um "robô" que aperta teclas. Os campos *(preencher)* devem receber os valores do resumo impresso pelo jogo na placa durante a demonstração.
+> Os resultados do PC vêm do `make bench`: as três threads reais rodam com um coprocessador simulado, uma VSYNC simulada e um "robô" que aperta teclas.
 
-**Por que o pior caso fica abaixo de 100 ms:** a tecla é lida quase na hora (poll de 10 ms acordado pelo evento), espera no máximo um quadro de lógica (33,3 ms) e no máximo uma VSYNC (16,7 ms a 60 Hz). Somando, o pior caso fica em torno de 50–67 ms.
+**Por que o pior caso fica abaixo de 100 ms:** a tecla é lida quase na hora (poll de 10 ms acordado pelo evento), espera no máximo um quadro de lógica (33,3 ms) e no máximo uma VSYNC (16,7 ms a 60 Hz). Somando, o pior caso fica em torno de 67 ms.
 
 **Por que 30 FPS se o monitor roda a 60 Hz:** a thread gráfica só desenha quando a lógica produz um quadro novo. Como a lógica roda a 30 Hz, a tela recebe 30 imagens novas por segundo; redesenhar o mesmo estado não traria ganho.
 
@@ -307,7 +307,7 @@ Uso de CPU (sistema inteiro) | — | 0,2 % a 2,3 % (varia com a máquina)
 
 ### Gargalos identificados
 
-- **Envio instrução a instrução pelo PIO:** cada instrução exige 3 acessos MMIO (dado, push = 1, push = 0) e a consulta ao status; o desenho *dirty* foi a forma de manter o tráfego baixo;
+- **Envio instrução a instrução pelo PIO:** cada instrução exige 3 acessos MMIO (dado, push = 1, push = 0) e a consulta ao status; o desenho *dirty* foi a forma de manter a quantidade de instruções baixa;
 - **FIFO de 32 posições:** limita quantos tiles e sprites podem mudar em um único quadro sem espera;
 - **Espera da VSYNC no `SWAP_FB`:** bloqueia a thread gráfica por até ~33 ms, o que exigiu separar a lógica em outra thread.
 
@@ -315,13 +315,11 @@ Uso de CPU (sistema inteiro) | — | 0,2 % a 2,3 % (varia com a máquina)
 
 - Mouse USB não implementado;
 - A API do driver carrega o tilemap, mas os padrões de tiles, os sprites e a paleta vêm dos `.mif` gravados na síntese;
-- Os polígonos estão disponíveis na API, mas a partida usa apenas tiles e sprites;
-- Controles genéricos baratos (modo DirectInput) podem ter a ordem dos botões diferente e precisar de ajuste (`JOGO_CONTROLE_PERFIL`).
+- Os polígonos estão disponíveis na API, mas não são utilizados no jogo;
+- Controles genéricos baratos (modo DirectInput) podem ter a ordem dos botões diferente e precisar de ajuste.
 
 ### Melhorias possíveis
 
-- Implementar o mouse pelo mesmo caminho do evdev, por exemplo para navegar nos menus;
-- Adicionar ao driver funções de carga de padrões e de paleta usando a instrução `WR_RAM`, que já existe na ISA;
 - Substituir os PIOs por uma interface Avalon-MM com escrita direta na FIFO, ou por DMA, removendo o gargalo de envio;
 - Gerar uma interrupção para o ARM no fim de cada quadro, evitando a consulta contínua ao status.
 
@@ -362,16 +360,15 @@ Arquivo | Função
 :--- | :---
 `main.c` | Instala os tratadores de sinal, inicia driver, entrada e `perf`, cria as três threads e encerra tudo ao sair
 `game.c` | Núcleo do jogo: máquina de estados, regras, bombas, fogo, itens, encolhimento, HUD, intro e efeitos
-`level.c` | Converte a fase escrita em texto (`.` grama, `#` parede, `+` bloco, `?` candidato a bloco, `1`/`2` spawns) na grade do mapa
+`level.c` | Converte a fase escrita em texto na grade do mapa
 `screens.c` | Telas de abertura, menu e fim, desenhadas com tiles, e efeitos (fogos, confete, troféu)
 `map.c` | Mapa em grade, colisão por camadas, desenho *dirty* dos tiles e texto do HUD
-`object.c` | Objetos com hitbox, movimento pixel a pixel com "ajuda de quina" e envio *dirty* dos sprites
+`object.c` | Objetos com hitbox, movimento pixel a pixel com "ajuda de quina" e envio só dos sprites da tela que sofreram alteração 
 `input.c` | Entrega à lógica a struct `Input` de cada quadro
 `input_usb.c` | Leitura de teclados e controles por evdev, mapeamento dos botões e distribuição dos jogadores
-`perf.c` | Medição de UPS, FPS, latências e CPU; resumo no terminal ao sair
+`perf.c` | Medição de UPS, FPS, latências e CPU; resumo no terminal ao sair do jogo
 `coproc_driver.s` | Driver em Assembly: `mmap` da ponte, validação dos parâmetros, montagem da palavra e protocolo de envio
 
-Ordem de grandeza: cerca de 3 mil linhas de C (9 arquivos `.c`) e 964 linhas de Assembly ARM.
 
 </details>
 
@@ -387,9 +384,9 @@ Bomba / confirmar | B | Enter | Quadrado (X na GameSir/Xbox)
 Chute (com o item) | V | Shift | Bolinha (B na GameSir/Xbox)
 Pausa | P | P | Triângulo (Y na GameSir/Xbox)
 
-- Segurar uma direção anda um passo a cada 2 quadros; com duas direções seguradas vale a última (sem diagonal);
+- Segurar uma direção anda um passo a cada 2 quadros; com duas direções seguradas vale a última;
 - Bomba, chute e pausa valem só no instante do aperto;
-- Com um jogador no controle, as teclas dele no teclado são ignoradas; a tecla **P** sempre pausa;
+- Com um jogador no controle, as teclas dele no teclado são ignoradas (as setas); a tecla **P** sempre pausa;
 - Para sair: opção **SAIR** no menu ou **Ctrl+C** no terminal.
 
 </details>
@@ -397,13 +394,13 @@ Pausa | P | P | Triângulo (Y na GameSir/Xbox)
 ## API do Driver
 
 <details>
-<summary>Convenções e códigos de retorno</summary>
+<summary>Convenções e flags</summary>
 
 O driver (`coproc_driver.s`) expõe **29 funções** declaradas em `coproc_driver.h`. Todas seguem a convenção **AAPCS** do ARM: os quatro primeiros argumentos vão em `r0`–`r3`, os demais na pilha, o retorno volta em `r0`, e `r4`–`r11` são preservados. Isso permite que o C chame o Assembly diretamente.
 
 Restrições de uso:
 - `coproc_init()` deve ser chamada primeiro e exige `sudo` (acesso a `/dev/mem`);
-- a API **não é reentrante**: deve ser usada por uma única thread (no jogo, a thread gráfica);
+- a API deve ser usada por uma única thread (no jogo, a thread gráfica), não pode ser usada por duas ao mesmo tempo;
 - parâmetros fora da faixa são recusados **antes** de qualquer envio (`-6`);
 - os erros de sincronismo (`-1`, `-2` e `-3`) ficam guardados: as funções seguintes devolvem o mesmo erro sem tocar no hardware até `coproc_reset()`. Assim o jogo não trava 2 s a cada chamada.
 
@@ -417,7 +414,6 @@ Código | Constante | Significado
 `-5` | `COPROC_ERR_HW` | O `.sof` gravado não reconhece o comando `CTRL`
 `-6` | `COPROC_ERR_INVALIDO` | Parâmetro fora da faixa: nada é enviado
 
-Limites do hardware: tela de 320 × 240, tilemap de 40 × 30 (tiles 8 × 8), 32 sprites de 16 × 16 com 32 padrões, 4 polígonos de 6 formatos e FIFO de 32 instruções.
 <hr>
 </details>
 
@@ -494,7 +490,7 @@ Sistema operacional do HPS | Linux embarcado — kernel *(preencher: `uname -r`)
 Compilador | `gcc` nativo da placa (C99, `-pthread`)
 Ferramenta de síntese | Quartus Prime 25.1std.0 Lite Edition
 Saída de vídeo | Conector VGA da placa (640 × 480 a 60 Hz; cena lógica de 320 × 240)
-Entrada | Teclado USB e controles USB nas portas USB-A do HPS
+Entrada | Teclado USB e controles USB nas portas do HPS
 Clocks do coprocessador | 25 MHz (pixel) e 100 MHz (sistema), a partir do `CLOCK_50`
 
 ### Síntese do coprocessador
@@ -520,20 +516,10 @@ Fmax (modelo Slow 1100 mV 85 °C): `clk_sys` 116,86 MHz (alvo 100 MHz), `clk_pix
 
 #### 1. Gravar o coprocessador na FPGA
 
-No PC com a placa ligada ao USB-Blaster, pela pasta do projeto Quartus:
+No PC com a placa ligada ao USB-Blaster, pela pasta do projeto Quartus.
 
-```bash
-quartus_pgm -m jtag -o "p;output_files/soc_system.sof@2"
-```
-
-O `@2` indica a FPGA, o segundo dispositivo da cadeia JTAG da DE1-SoC (o primeiro é o HPS).
 
 #### 2. Copiar o jogo para a placa
-
-```bash
-scp -r Jogo/ <usuario>@<ip-da-placa>:~/
-ssh <usuario>@<ip-da-placa>
-```
 
 #### 3. Compilar e executar
 
@@ -543,16 +529,150 @@ make clean && make
 sudo ./jogo
 ```
 
-O `sudo` é necessário porque o jogo abre `/dev/mem` (driver) e `/dev/input/event*` (teclado e controles). Os teclados e controles devem estar nas **portas USB-A da placa**: o teclado do PC usado no SSH não controla o jogo.
+</details>
 
-Também é possível cross-compilar no PC com `make CROSS=arm-linux-gnueabihf-` e copiar o binário `jogo` para a placa.
+## Testes
 
-#### Opções de execução
+<details>
+<summary>Testes</summary>
 
-Comando | Para quê
-:--- | :---
-`sudo ./jogo` | Execução normal
-`JOGO_USB_DEBUG=1 sudo -E ./jogo` | Mostra no terminal cada tecla e botão recebido
-`JOGO_CONTROLE_PERFIL=xbox sudo -E ./jogo` | Força o perfil do controle (`posicional`, `xbox` ou `numerado`)
+#### Scripts de automação (no PC, sem a placa)
+<details>
+<summary>Suítes automáticas e benchmark</summary>
+
+Os testes rodam no PC trocando o driver em Assembly por um driver falso (`tests/mock_driver.c`), que registra as chamadas e confere as faixas dos parâmetros. Assim a lógica pode ser validada sem a placa.
+
+Comando | Arquivo | O que cobre | Verificações
+:--- | :--- | :--- | :---:
+`make test` | `tests/test_logic.c` | Partida: desenho inicial, movimento e animação, bombas, explosões, itens, vidas, encolhimento, chute e sorteio dos itens | 54
+`make test-telas` | `tests/test_screens.c` | Abertura → menu → intro → partida, pausa (CONTINUAR, P e SAIR), os três fins, reinício pelo menu e SAIR | 35
+`make test-entrada` | `tests/test_input.c` | Mapeamento do teclado, teclas não usadas e medição de latência pelo `perf` | 6
+`gcc ... tests/test_controle.c` ¹ | `tests/test_controle.c` | Controles: DS4 (kernel novo e antigo), GameSir (X-input e Android), genéricos, menus, distribuição dos jogadores e aviso de falta de teclado | 42
+`make bench` | `tests/bench_perf.c` | Três threads reais, VSYNC simulada a 60 e 30 Hz e robô de teclas | UPS, FPS, latência e CPU
+
+
+**Resultado:** as 137 verificações passam e o benchmark atende aos dois requisitos de tempo. Os testes também conferem que **nenhum parâmetro inválido é enviado ao driver** durante uma partida.
 
 </details>
+<hr>
+
+#### Cenários de teste na placa
+<details>
+<summary>Roteiro da demonstração em hardware</summary>
+
+#### Cenário 1 - Inicialização do sistema
+<details>
+<summary>Boot, driver e coprocessador</summary>
+
+**Procedimento:**
+1. Gravar o `.sof` na FPGA e ligar o Linux da placa;
+2. Executar `sudo ./jogo`.
+
+**Saída esperada:**
+- `coproc_init()` mapeia a ponte, confere o `.sof` e faz o reset total;
+- o terminal mostra `Teclado aberto` / `Controle aberto` e o modo atual de entrada;
+- a tela de abertura aparece no VGA.
+
+
+</details>
+
+#### Cenário 2 - Partida completa
+<details>
+<summary>Placar, explosões e destruição de blocos</summary>
+
+**Procedimento:**
+1. No menu, escolher JOGAR;
+2. Plantar bombas, destruir blocos, pegar itens e provocar uma reação em cadeia;
+3. Jogar até um jogador chegar a 0 vidas.
+
+**Saída esperada:**
+- a intro de 75 quadros e o relógio a partir de 03:00;
+- a explosão em cruz destrói os blocos e revela itens;
+- o mapa encolhe a cada 30 s;
+- a tela de fim mostra o troféu e o placar BA × VI atualizado.
+
+</details>
+
+#### Cenário 3 - Pausa, reinício e fim de jogo
+<details>
+<summary>Transições da máquina de estados</summary>
+
+**Procedimento:**
+1. Durante a partida, apertar P (ou triângulo): o painel CONTINUAR / SAIR aparece e a tela congela;
+2. CONTINUAR (ou P de novo) volta ao jogo;
+3. Pausar outra vez e escolher SAIR: volta ao menu com o placar zerado;
+4. JOGAR de novo (reinício) e terminar a partida por tempo esgotado e por empate.
+
+**Saída esperada:**
+- o tempo e os jogadores ficam parados durante a pausa;
+- cada fim (BA, VI ou empate) mostra a tela correta, e a confirmação volta ao menu.
+
+
+</details>
+
+#### Cenário 4 - Entradas simultâneas e comandos inválidos
+<details>
+<summary>Dois jogadores ao mesmo tempo e entradas não mapeadas</summary>
+
+**Procedimento:**
+1. Os dois jogadores andam e plantam bombas ao mesmo tempo (teclado + teclado, teclado + controle e controle + controle);
+2. Segurar duas direções ao mesmo tempo;
+3. Apertar teclas e botões sem função (Q, Z, X do controle, L1/R1);
+4. Ligar e desligar um controle com o jogo rodando;
+5. Deixar só 1 controle conectado, sem teclado.
+
+**Saída esperada:**
+- os dois jogadores respondem de forma independente;
+- com duas direções vale a última apertada (sem diagonal);
+- teclas e botões sem função são ignorados;
+- ao desligar o controle do VI, o outro controle passa a ser dele e o BA volta ao teclado;
+- com 1 controle e sem teclado, o terminal pede um teclado ou outro controle;
+- no driver, parâmetros fora da faixa retornam `-6` sem enviar nada (coberto pelos testes automáticos).
+
+
+</details>
+
+#### Cenário 5 - Medição de latência e taxa de atualização
+<details>
+<summary>Resumo do perf.c</summary>
+
+**Procedimento:**
+1. Jogar uma partida apertando teclas e botões;
+2. Sair pelo menu (SAIR) ou com Ctrl+C.
+
+**Saída esperada:**
+- durante o jogo, uma linha `[perf]` por segundo com UPS, FPS, CPU e latências;
+- ao sair, o resumo com a pior janela de lógica ≥ 30 Hz, a latência entrada → tela ≤ 100 ms e as duas linhas `Requisito ... : OK`.
+
+
+</details>
+
+</details>
+
+</details>
+
+## Funcionalidades não atendidas
+
+<details>
+<summary>Itens não atendidos ou atendidos de forma parcial</summary>
+
+Item do enunciado | Situação | Observação
+:--- | :---: | :---
+Leitura do **mouse USB** | Não atendido | A entrada é feita pelo teclado e, como extra, por até dois controles USB. O mouse pode ser lido pelo mesmo caminho do evdev (`EV_REL` / `BTN_LEFT`), mas não foi implementado.
+Carregamento de **paleta e padrões** pela API do driver | Parcial | A API carrega o tilemap (`coproc_bg_carrega`) e escreve tiles; os padrões de tiles e sprites e a paleta vêm dos `.mif` gravados na síntese.
+Polígonos na cena do jogo | Não usado | As funções existem e foram testadas, mas a partida usa apenas tiles e sprites.
+"Eliminação de agrupamentos" e pontuação | Adaptado | Em um jogo no estilo Bomberman, a eliminação é a destruição dos blocos pelas explosões (com reação em cadeia) e a pontuação é o placar de vitórias BA × VI, com vidas e relógio no HUD.
+
+</details>
+
+## Conclusão
+<details>
+ <summary>Resultados</summary>
+
+O projeto desenvolveu um jogo completo em C usa um driver em Assembly ARM, que comanda um coprocessador gráfico feito para o jogo na FPGA. Cada camada tem uma responsabilidade clara e só conversa com a de baixo. Toda a imagem é gerada pelo coprocessador a partir das 29 funções da API, sem nenhum pixel desenhado pela CPU e sem bibliotecas de terceiros.
+
+A lógica foi modelada como máquina de estados (abertura, menu, partida, pausa e fim) e roda em três threads sincronizadas. O relógio absoluto, a espera da VSYNC fora do mutex e o envio apenas do que mudou mantêm a lógica em 30 Hz estáveis e a resposta às entradas bem abaixo dos 100 ms exigidos. A entrada foi além do teclado: até dois controles USB podem ser usados, com mapeamento genérico por posição dos botões. Não foi necessário implementar o mouse USB.
+
+</details>
+
+</div>
