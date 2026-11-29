@@ -1,4 +1,3 @@
-<img width="844" height="476" alt="image" src="https://github.com/user-attachments/assets/980171ae-6607-456d-984e-3897344f2fc4" /><div align="center">
 <h1 align="center">
  TEC499-Jogo-na-placa-DE1-SoC-PBL03
 </h1>
