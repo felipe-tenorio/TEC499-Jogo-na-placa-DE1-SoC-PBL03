@@ -289,13 +289,13 @@ Exemplo do resumo impresso ao sair:
 
 ### Resultados
 
-Métrica | Meta | Resultado (PC, coprocessador simulado) | Resultado (DE1-SoC)
+Métrica | Meta | Resultado (PC, coprocessador simulado)
 :--- | :---: | :---: | :---:
-Lógica (pior janela de 1 s) | ≥ 30 Hz | 30,0 Hz | *(preencher)*
-Vídeo (quadros novos por segundo) | — | 30 FPS | *(preencher)*
-Latência entrada → tela (VSYNC 60 Hz) | ≤ 100 ms | média 19,4 ms · máx. 38,8 ms | *(preencher)*
-Latência entrada → tela (VSYNC 30 Hz) | ≤ 100 ms | média 35,6 ms · máx. 54,2 ms | *(preencher)*
-Uso de CPU (sistema inteiro) | — | 0,2 % a 2,3 % (varia com a máquina) | *(preencher)*
+Lógica (pior janela de 1 s) | ≥ 30 Hz | 30,0 Hz
+Vídeo (quadros novos por segundo) | — | 30 FPS
+Latência entrada → tela (VSYNC 60 Hz) | ≤ 100 ms | média 19,4 ms · máx. 38,8 ms
+Latência entrada → tela (VSYNC 30 Hz) | ≤ 100 ms | média 35,6 ms · máx. 54,2 ms
+Uso de CPU (sistema inteiro) | — | 0,2 % a 2,3 % (varia com a máquina)
 
 > Os resultados do PC vêm do `make bench`: as três threads reais rodam com um coprocessador simulado, uma VSYNC simulada e um "robô" que aperta teclas. Os campos *(preencher)* devem receber os valores do resumo impresso pelo jogo na placa durante a demonstração.
 
@@ -331,7 +331,7 @@ Uso de CPU (sistema inteiro) | — | 0,2 % a 2,3 % (varia com a máquina) | *(pr
 ## Estrutura Implementada
 
 <details>
-<summary>Organização do repositório</summary>
+<summary>Organização do código</summary>
 
 ```
 ├── Jogo/                    aplicação em C + driver em Assembly
