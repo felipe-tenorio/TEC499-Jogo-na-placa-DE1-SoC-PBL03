@@ -1,4 +1,4 @@
-<div align="center">
+<img width="844" height="476" alt="image" src="https://github.com/user-attachments/assets/980171ae-6607-456d-984e-3897344f2fc4" /><div align="center">
 <h1 align="center">
  TEC499-Jogo-na-placa-DE1-SoC-PBL03
 </h1>
@@ -7,10 +7,10 @@
 
 <div align="center">
  <figure>
-  <img src="Docs/tela_inicial.gif" width="600px"/>
+  <img src="Docs/tela_inicial.png" width="600px"/>
   <figcaption>
     <p align="center">
-     <b>Figura 1</b> - Tela inicial do jogo Bom Bavi no monitor VGA
+     <b>Figura 1</b> - Tela inicial do jogo
     </p>
   </figcaption>
  </figure>
@@ -212,7 +212,7 @@ O controle aciona as **mesmas ações** do teclado. Por isso os menus funcionam 
   <img src="Docs/controle_ds4.png" width="550px"/>
   <figcaption>
     <p align="center">
-     <b>Figura 5</b> - Mapeamento do controle (referência: DualShock 4)
+     <b>Figura 5</b> - Mapeamento do controle
     </p>
   </figcaption>
  </figure>
@@ -286,6 +286,17 @@ Exemplo do resumo impresso ao sair:
  Requisito resposta <= 100 ms    : OK
 ===============================================================
 ```
+
+<div align="center">
+ <figure>
+  <img src="Docs/terminal_desempenho.jpeg" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 6</b> - Desempenho no terminal
+    </p>
+  </figcaption>
+ </figure>
+</div>
 
 ### Resultados
 
@@ -388,6 +399,17 @@ Pausa | P | P | Triângulo (Y na GameSir/Xbox)
 - Bomba, chute e pausa valem só no instante do aperto;
 - Com um jogador no controle, as teclas dele no teclado são ignoradas (as setas); a tecla **P** sempre pausa;
 - Para sair: opção **SAIR** no menu ou **Ctrl+C** no terminal.
+
+<div align="center">
+ <figure>
+  <img src="Docs/controles.gif" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 7</b> - Jogo com dois controles como entradas
+    </p>
+  </figcaption>
+ </figure>
+</div>
 
 </details>
 
@@ -573,6 +595,17 @@ Comando | Arquivo | O que cobre | Verificações
 - o terminal mostra `Teclado aberto` / `Controle aberto` e o modo atual de entrada;
 - a tela de abertura aparece no VGA.
 
+<div align="center">
+ <figure>
+  <img src="Docs/tela_menu_inicial.gif" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 6</b> - Tela inicial e menu
+    </p>
+  </figcaption>
+ </figure>
+</div>
+
 
 </details>
 
@@ -591,6 +624,17 @@ Comando | Arquivo | O que cobre | Verificações
 - o mapa encolhe a cada 30 s;
 - a tela de fim mostra o troféu e o placar BA × VI atualizado.
 
+<div align="center">
+ <figure>
+  <img src="Docs/inicio_partida.mp4" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 6</b> - Inicio da partido do jogo
+    </p>
+  </figcaption>
+ </figure>
+</div>
+
 </details>
 
 #### Cenário 3 - Pausa, reinício e fim de jogo
@@ -606,6 +650,39 @@ Comando | Arquivo | O que cobre | Verificações
 **Saída esperada:**
 - o tempo e os jogadores ficam parados durante a pausa;
 - cada fim (BA, VI ou empate) mostra a tela correta, e a confirmação volta ao menu.
+
+<div align="center">
+ <figure>
+  <img src="Docs/fim_ba.mp4" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 6</b> - Fim com Bahia vencendo
+    </p>
+  </figcaption>
+ </figure>
+</div>
+
+<div align="center">
+ <figure>
+  <img src="Docs/fim_vi.mp4" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 6</b> - Fim com Vitória vencendo
+    </p>
+  </figcaption>
+ </figure>
+</div>
+
+<div align="center">
+ <figure>
+  <img src="Docs/fim_empate.mp4" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 6</b> - Fim com empate
+    </p>
+  </figcaption>
+ </figure>
+</div>
 
 
 </details>
@@ -643,6 +720,17 @@ Comando | Arquivo | O que cobre | Verificações
 **Saída esperada:**
 - durante o jogo, uma linha `[perf]` por segundo com UPS, FPS, CPU e latências;
 - ao sair, o resumo com a pior janela de lógica ≥ 30 Hz, a latência entrada → tela ≤ 100 ms e as duas linhas `Requisito ... : OK`.
+
+<div align="center">
+ <figure>
+  <img src="Docs/medidor.mp4" width="550px"/>
+  <figcaption>
+    <p align="center">
+     <b>Figura 6</b> - Medição em tempo real
+    </p>
+  </figcaption>
+ </figure>
+</div>
 
 
 </details>
