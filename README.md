@@ -625,7 +625,7 @@ Comando | Arquivo | O que cobre | Verificações
 
 <div align="center">
  <figure>
-  <img src="Docs/inicio_partida.mp4" width="550px"/>
+  <img src="Docs/inicio_partida.gif" width="550px"/>
   <figcaption>
     <p align="center">
      <b>Figura 6</b> - Inicio da partido do jogo
@@ -652,7 +652,7 @@ Comando | Arquivo | O que cobre | Verificações
 
 <div align="center">
  <figure>
-  <img src="Docs/fim_ba.mp4" width="550px"/>
+  <img src="Docs/fim_ba.gif" width="550px"/>
   <figcaption>
     <p align="center">
      <b>Figura 6</b> - Fim com Bahia vencendo
@@ -663,7 +663,7 @@ Comando | Arquivo | O que cobre | Verificações
 
 <div align="center">
  <figure>
-  <img src="Docs/fim_vi.mp4" width="550px"/>
+  <img src="Docs/fim_vi.gif" width="550px"/>
   <figcaption>
     <p align="center">
      <b>Figura 6</b> - Fim com Vitória vencendo
@@ -674,7 +674,7 @@ Comando | Arquivo | O que cobre | Verificações
 
 <div align="center">
  <figure>
-  <img src="Docs/fim_empate.mp4" width="550px"/>
+  <img src="Docs/fim_empate.gif" width="550px"/>
   <figcaption>
     <p align="center">
      <b>Figura 6</b> - Fim com empate
@@ -722,7 +722,7 @@ Comando | Arquivo | O que cobre | Verificações
 
 <div align="center">
  <figure>
-  <img src="Docs/medidor.mp4" width="550px"/>
+  <img src="Docs/medidor.gif" width="550px"/>
   <figcaption>
     <p align="center">
      <b>Figura 6</b> - Medição em tempo real
