@@ -7,7 +7,7 @@
 
 <div align="center">
  <figure>
-  <img src="Docs/tela_inicial.jpg" width="600px"/>
+  <img src="Docs/tela_inicial.gif" width="600px"/>
   <figcaption>
     <p align="center">
      <b>Figura 1</b> - Tela inicial do jogo Bom Bavi no monitor VGA
