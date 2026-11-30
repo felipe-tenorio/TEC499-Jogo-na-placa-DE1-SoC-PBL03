@@ -321,15 +321,9 @@ Resumo impresso ao sair:
 
 ### Resultados
 
-Métrica | Meta | Resultado (PC, coprocessador simulado)
-:--- | :---: | :---: | :---:
-Lógica (pior janela de 1 s) | ≥ 30 Hz | 30,0 Hz
-Vídeo (quadros novos por segundo) | — | 30 FPS
-Latência entrada → tela (VSYNC 60 Hz) | ≤ 100 ms | média 19,4 ms · máx. 38,8 ms
-Latência entrada → tela (VSYNC 30 Hz) | ≤ 100 ms | média 35,6 ms · máx. 54,2 ms
-Uso de CPU (sistema inteiro) | — | 0,2 % a 2,3 % (varia com a máquina)
+A analise detalhada dos resultados de desempenho está no arquivo _Relatorio_Desempenho_PBL03_BomBavi.pdf_ localizado na pasta: _Arquivos_complementares_e_documentacao\Relatorio_de_desempenho_.
 
-> Os resultados do PC vêm do `make bench`: as três threads reais rodam com um coprocessador simulado, uma VSYNC simulada e um "robô" que aperta teclas.
+**Algumas pontuações:**
 
 **Por que o pior caso fica abaixo de 100 ms:** a tecla é lida quase na hora (poll de 10 ms acordado pelo evento), espera no máximo um quadro de lógica (33,3 ms) e no máximo uma VSYNC (16,7 ms a 60 Hz). Somando, o pior caso fica em torno de 67 ms.
 
@@ -345,7 +339,7 @@ Uso de CPU (sistema inteiro) | — | 0,2 % a 2,3 % (varia com a máquina)
 
 ### Limitações
 
-- Mouse USB não implementado;
+- Mouse USB não implementado (decisão de projeto);
 - A API do driver carrega o tilemap, mas os padrões de tiles, os sprites e a paleta vêm dos `.mif` gravados na síntese;
 - Os polígonos estão disponíveis na API, mas não são utilizados no jogo;
 - Controles genéricos baratos (modo DirectInput) podem ter a ordem dos botões diferente e precisar de ajuste.
