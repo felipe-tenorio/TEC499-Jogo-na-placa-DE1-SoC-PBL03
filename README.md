@@ -283,7 +283,7 @@ Numerado | Sony com `hid-generic` (kernel antigo) e joysticks HID genéricos | b
 
 O perfil Xbox existe porque o driver `xpad` usa o **nome da letra** e não a posição: ele envia `BTN_X` (o mesmo número de `BTN_NORTH`) para o X, que fica à esquerda. Sem esse perfil, a bomba e a pausa ficariam trocadas na GameSir. Se a detecção errar em algum controle, a variável `JOGO_CONTROLE_PERFIL` força o perfil.
 
-As setas também chegam de formas diferentes conforme o controle, e as três são tratadas: eixo `ABS_HAT0X/Y` (a maioria, incluindo o DS4), botões `BTN_DPAD_*` ou `BTN_TRIGGER_HAPPY1..4` (alguns controles com `xpad`). O analógico esquerdo está **desligado** (`#define PAD_ANALOGICO 0`), então só as setas movem; trocando para 1, ele também passa a mover a partir da metade do curso.
+As setas também chegam de formas diferentes conforme o controle, e as três são tratadas: eixo `ABS_HAT0X/Y` (a maioria, incluindo o DS4), botões `BTN_DPAD_*` ou `BTN_TRIGGER_HAPPY1..4` (alguns controles com `xpad`). O analógico não é utilizado.
 
 #### Regras de uso
 
