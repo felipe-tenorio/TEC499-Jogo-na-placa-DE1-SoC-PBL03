@@ -774,8 +774,8 @@ Comando | Arquivo | O que cobre | Verificações
 
 Item do enunciado | Situação | Observação
 :--- | :---: | :---
-Leitura do **mouse USB** | Não atendido | A entrada é feita pelo teclado e, como extra, por até dois controles USB. O mouse pode ser lido pelo mesmo caminho do evdev (`EV_REL` / `BTN_LEFT`), mas não foi implementado.
-Carregamento de **paleta e padrões** pela API do driver | Parcial | A API carrega o tilemap (`coproc_bg_carrega`) e escreve tiles; os padrões de tiles e sprites e a paleta vêm dos `.mif` gravados na síntese.
+Leitura do **mouse USB** | Não atendido | A entrada é feita pelo teclado e, como extra, por até dois controles USB. O mouse pode ser lido pelo mesmo caminho do evdev (`EV_REL` / `BTN_LEFT`), mas não foi implementado (decisão de projeto).
+Carregamento de **paleta e padrões** pela API do driver | Parcial | A API carrega o tilemap (`coproc_bg_carrega`) e escreve tiles; os padrões de tiles e sprites e a paleta vêm dos `.mif` gravados na síntese (há instruções na ISA destinadas à esta tarefa, porém foi escolhido não utilizá-las para não afetar tanto o desempenho do jogo).
 Polígonos na cena do jogo | Não usado | As funções existem e foram testadas, mas a partida usa apenas tiles e sprites.
 "Eliminação de agrupamentos" e pontuação | Adaptado | Em um jogo no estilo Bomberman, a eliminação é a destruição dos blocos pelas explosões (com reação em cadeia) e a pontuação é o placar de vitórias BA × VI, com vidas e relógio no HUD.
 
