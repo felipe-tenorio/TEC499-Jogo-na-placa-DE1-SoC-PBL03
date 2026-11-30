@@ -34,9 +34,9 @@
   - Quartus Prime 25.1std.0 Lite Edition e Platform Designer (Qsys);
   - Linguagem C (C99, POSIX threads), Assembly ARMv7 e Verilog;
   - Teclado USB e controles USB (DualShock 4, GameSir ou compatíveis), monitor VGA.
-  - 
+    
 <details>
- <summary><h2>Autores e disciplina</h2></summary>
+ <summary><h2>Descrição dos autores e disciplina</h2></summary>
  Projeto solicitado pela área de Eletrônica do Departamento de Tecnologia do curso de Engenharia de Computação da UEFS e desenvolvido na disciplina MI-Sistemas Digitais (TEC499). A execução contou com o auxílio do professor e tutor Wild Freitas da Silva Santos e foi realizada por Antônio Fábio Bispo Lima Júnior, Felipe Tenório e João Marcus Ribeiro da Silva, tornando o resultado final possível.
  <details>
   <summary><h2>Requisitos da 3º Etapa</h2></summary>
