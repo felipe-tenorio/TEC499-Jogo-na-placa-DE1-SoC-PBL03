@@ -561,10 +561,12 @@ No PC com a placa ligada ao USB-Blaster, pela pasta do projeto Quartus.
 #### 3. Compilar e executar
 
 ```bash
-cd ~/Jogo
+cd ~/Jogo_Bombavi
 make clean && make
 sudo ./jogo
 ```
+
+Instruções completas e detalhadas estão presentes no arquivo _Instrucoes_Reproducao_PBL03_BomBavi.pdf_ localizado na pasta: _Arquivos_complementares_e_documentacao\Instrucoes_de_reproducao_.
 
 </details>
 
