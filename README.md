@@ -526,10 +526,10 @@ Bits do `pio_status`: `[0]` busy, `[1]` modo fila, `[2]` FIFO cheia, `[3]` FIFO 
 
 Item | Especificação
 :--- | :---
-Placa | Terasic DE1-SoC — revisão *(preencher: impressa na placa)*
+Placa | Terasic DE1-SoC
 FPGA | Intel Cyclone V SoC 5CSEMA5F31C6
 HPS | ARM Cortex-A9 dual-core
-Sistema operacional do HPS | Linux embarcado — kernel *(preencher: `uname -r`)*
+Sistema operacional do HPS | Linux embarcado
 Compilador | `gcc` nativo da placa (C99, `-pthread`)
 Ferramenta de síntese | Quartus Prime 25.1std.0 Lite Edition
 Saída de vídeo | Conector VGA da placa (640 × 480 a 60 Hz; cena lógica de 320 × 240)
