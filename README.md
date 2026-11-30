@@ -23,21 +23,22 @@
 
   Nesta terceira etapa foi entregue o produto final: o jogo **BomBavi**, com toda a lógica escrita na **linguagem C** e executado no processador ARM (HPS) da placa sob Linux. É um jogo de arena no estilo Bomberman para dois jogadores, **BA (Bahia)** contra **VI (Vitória)**. A aplicação implementa a lógica do jogo como máquina de estados, lê o teclado e os controles USB conectados à placa e monta a cena **somente pela API do driver**. A CPU não desenha nenhum pixel: toda a imagem é gerada pelo coprocessador a partir dos comandos da ISA.
 
-  O sistema é organizado em três camadas, e cada uma só conversa com a de baixo:
+  **O sistema é organizado em três camadas, e cada uma só conversa com a de baixo:**
   - **Aplicação do jogo:** lógica, máquina de estados, placar, entrada e composição da cena;
   - **Driver (Assembly ARM):** mapeamento MMIO, montagem e envio das instruções, sincronização (valid, busy, done) e status;
   - **Coprocessador gráfico (FPGA):** execução da ISA e geração contínua do sinal VGA.
 
-  Recursos utilizados nesta terceira etapa:
+  **Recursos utilizados nesta terceira etapa:**
   - Placa Terasic DE1-SoC Board com FPGA Cyclone V SoC 5CSEMA5F31C6 (HPS ARM Cortex-A9 dual-core);
   - Linux embarcado no HPS;
   - Quartus Prime 25.1std.0 Lite Edition e Platform Designer (Qsys);
   - Linguagem C (C99, POSIX threads), Assembly ARMv7 e Verilog;
   - Teclado USB e controles USB (DualShock 4, GameSir ou compatíveis), monitor VGA.
-    
-<details>
- <summary><h2>Descrição dos autores e disciplina</h2></summary>
- Projeto solicitado pela área de Eletrônica do Departamento de Tecnologia do curso de Engenharia de Computação da UEFS e desenvolvido na disciplina MI-Sistemas Digitais (TEC499). A execução contou com o auxílio do professor e tutor Wild Freitas da Silva Santos e foi realizada por Antônio Fábio Bispo Lima Júnior, Felipe Tenório e João Marcus Ribeiro da Silva, tornando o resultado final possível.
+
+  **Descrição dos autores e disciplina:**
+  
+  Projeto solicitado pela área de Eletrônica do Departamento de Tecnologia do curso de Engenharia de Computação da UEFS e desenvolvido na disciplina MI-Sistemas Digitais (TEC499). A execução contou com o auxílio do professor e tutor Wild Freitas da Silva Santos e foi realizada por Antônio Fábio Bispo Lima Júnior, Felipe Tenório e João Marcus Ribeiro da Silva, tornando o resultado final possível.
+ 
  <details>
   <summary><h2>Requisitos da 3º Etapa</h2></summary>
 
