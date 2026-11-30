@@ -21,7 +21,7 @@
 
   Esse repositório mostra o resultado da última etapa de implementação de um jogo na placa **DE1-SoC**. Na primeira etapa foi desenvolvido o núcleo gráfico em FPGA (background, sprites e polígonos no VGA). Na segunda, esse núcleo virou um **coprocessador gráfico programável**, com ISA própria de 32 bits, e foi criado o driver em **Assembly ARM** que envia as instruções pelo barramento MMIO.
 
-  Nesta terceira etapa foi entregue o produto final: o jogo **BomBavi**, com todo a lógica escrita na **linguagem C** e executado no processador ARM (HPS) da placa sob Linux. É um jogo de arena no estilo Bomberman para dois jogadores, **BA (Bahia)** contra **VI (Vitória)**. A aplicação implementa a lógica do jogo como máquina de estados, lê o teclado e os controles USB conectados à placa e monta a cena **somente pela API do driver**. A CPU não desenha nenhum pixel: toda a imagem é gerada pelo coprocessador a partir dos comandos da ISA.
+  Nesta terceira etapa foi entregue o produto final: o jogo **BomBavi**, com toda a lógica escrita na **linguagem C** e executado no processador ARM (HPS) da placa sob Linux. É um jogo de arena no estilo Bomberman para dois jogadores, **BA (Bahia)** contra **VI (Vitória)**. A aplicação implementa a lógica do jogo como máquina de estados, lê o teclado e os controles USB conectados à placa e monta a cena **somente pela API do driver**. A CPU não desenha nenhum pixel: toda a imagem é gerada pelo coprocessador a partir dos comandos da ISA.
 
   O sistema é organizado em três camadas, e cada uma só conversa com a de baixo:
   - **Aplicação do jogo:** lógica, máquina de estados, placar, entrada e composição da cena;
@@ -34,9 +34,11 @@
   - Quartus Prime 25.1std.0 Lite Edition e Platform Designer (Qsys);
   - Linguagem C (C99, POSIX threads), Assembly ARMv7 e Verilog;
   - Teclado USB e controles USB (DualShock 4, GameSir ou compatíveis), monitor VGA.
-
-
+  - 
 <details>
+ <summary><h2>Autores e disciplina</h2></summary>
+ Projeto solicitado pela área de Eletrônica do Departamento de Tecnologia do curso de Engenharia de Computação da UEFS e desenvolvido na disciplina MI-Sistemas Digitais (TEC499). A execução contou com o auxílio do professor e tutor Wild Freitas da Silva Santos e foi realizada por Antônio Fábio Bispo Lima Júnior, Felipe Tenório e João Marcus Ribeiro da Silva, tornando o resultado final possível.
+ <details>
   <summary><h2>Requisitos da 3º Etapa</h2></summary>
 
   - Desenvolver a aplicação do jogo em **C**, executada no ARM (HPS) da DE1-SoC sob Linux;
